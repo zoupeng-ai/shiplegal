@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShipLegal — 100% Offline Indie Dev &amp; SaaS Launch Legal + Attribution Workbench</title>
+    <style>
+      :root {
+        --bg: #080d18;
+        --panel: #111a2d;
+        --panel-2: #17243d;
+        --border: #253859;
+        --text: #eef4ff;
+        --muted: #93a6c6;
+        --accent: #38bdf8;
+        --brand: #2563eb;
+        --ok: #34d399;
+        --warn: #fbbf24;
+        --bad: #fb7185;
+        --code-bg: #0a1120;
+      }
+      body.light {
+        --bg: #f5f7fb;
+        --panel: #ffffff;
+        --panel-2: #f1f5fb;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --brand: #2563eb;
+        --ok: #059669;
+        --warn: #b45309;
+        --bad: #dc2626;
+        --code-bg: #f8fafc;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.55;
+      }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 18px 56px; }
+      .disclaimer {
+        background: rgba(251, 191, 36, 0.12);
+        border: 1px solid var(--warn);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 13px;
+        margin-bottom: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 18px;
+      }
+      h1 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.02em; }
+      .sub { color: var(--muted); font-size: 14px; max-width: 760px; margin: 0; }
+      .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      button, select, input[type="text"], input[type="email"], input[type="url"], textarea {
+        background: var(--panel-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 11px;
+        font-size: 13px;
+      }
+      button, select { font-weight: 600; cursor: pointer; }
+      button:hover, select:hover { border-color: var(--accent); }
+      button.primary, button.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+      a.btn {
+        text-decoration: none;
+        background: var(--panel-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      a.btn:hover { border-color: var(--accent); color: var(--accent); }
+      .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .grid { display: grid; grid-template-columns: 380px 1fr; gap: 18px; }
+      @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .field { margin-bottom: 10px; }
+      .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+      .field input, .field select { width: 100%; }
+      .checks { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; }
+      .checks label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: var(--text); font-weight: 500; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+      .tab-btn { font-size: 12px; padding: 6px 10px; }
+      .preview-box {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+        min-height: 460px;
+        max-height: 680px;
+        overflow: auto;
+        font-size: 14px;
+      }
+      .preview-box h1 { font-size: 21px; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-top: 0; }
+      .preview-box h2 { font-size: 16px; margin-top: 18px; color: var(--accent); text-transform: none; letter-spacing: 0; }
+      .preview-box blockquote { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--warn); background: rgba(251, 191, 36, 0.08); font-size: 13px; }
+      .preview-box table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+      .preview-box th, .preview-box td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+      .preview-box code { background: var(--panel-2); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+      .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid currentColor; }
+      .b-ok { color: var(--ok); }
+      .b-warn { color: var(--warn); }
+      .b-bad { color: var(--bad); }
+      .notice-area { margin-bottom: 12px; }
+      textarea { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; min-height: 110px; }
+      footer {
+        margin-top: 24px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      footer a { color: var(--accent); }
+      @media print {
+        .disclaimer, header, .presets, .left-col, .tabs, .toolbar, .notice-area, footer { display: none !important; }
+        .grid { display: block; }
+        .card { border: none; padding: 0; }
+        .preview-box { border: none; max-height: none; overflow: visible; background: #fff; color: #000; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="disclaimer">
+        <span data-i18n="disclaimer">
+          <strong>Not Legal Advice (Template Tool):</strong> 100% offline, zero-upload generator running strictly in your browser with zero external CDNs. Review with qualified counsel before regulated or high-stakes commercial launches.
+        </span>
+        <span class="badge b-ok" data-i18n="offlineBadge">100% Offline · Zero Upload</span>
+      </div>
+
+      <header>
+        <div>
+          <h1 data-i18n="title">ShipLegal — Launch Legal &amp; Attribution Workbench</h1>
+          <p class="sub" data-i18n="subtitle">
+            Generate zero-placeholder Privacy Policy (GDPR / CCPA / China PIPL), Terms of Service, Refund Policy, SECURITY.md, Launch Checklist, and multi-ecosystem THIRD_PARTY_NOTICES.md offline.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="btn-ui-lang" type="button">中文 / EN</button>
+          <button id="btn-theme" type="button">Light / Dark</button>
+          <a class="btn" href="https://github.com/zoupeng-ai/shiplegal" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a class="btn" href="https://zoupeng-ai.github.io/" target="_blank" rel="noopener">Hub</a>
+        </div>
+      </header>
+
+      <div class="presets" id="presets">
+        <button class="active" data-preset="local-tool" type="button">1. Zero-Upload Local Web Tool</button>
+        <button data-preset="ai-saas" type="button">2. AI SaaS Web App (Stripe + OpenAI)</button>
+        <button data-preset="chrome-ext" type="button">3. Chrome Extension</button>
+        <button data-preset="cn-pipl" type="button">4. Chinese Indie Mini-Tool (PIPL)</button>
+      </div>
+
+      <div class="grid">
+        <div class="left-col">
+          <div class="card">
+            <h2 data-i18n="secApp">1. Product Profile</h2>
+            <div class="field"><label for="inp-name">App / Product Name</label><input id="inp-name" type="text" value="TokenLens" /></div>
+            <div class="field"><label for="inp-author">Company or Author</label><input id="inp-author" type="text" value="zoupeng-ai" /></div>
+            <div class="field"><label for="inp-email">Contact / Privacy / Security Email</label><input id="inp-email" type="email" value="security@example.com" /></div>
+            <div class="field"><label for="inp-url">Website URL</label><input id="inp-url" type="url" value="https://zoupeng-ai.github.io/tokenlens/" /></div>
+            <div class="field">
+              <label for="sel-type">App Type</label>
+              <select id="sel-type">
+                <option value="web-saas">Web SaaS Application</option>
+                <option value="mobile-app">Mobile App (iOS / Android)</option>
+                <option value="chrome-extension">Chrome Extension</option>
+                <option value="cli-oss" selected>Open-Source CLI / Local Tool</option>
+                <option value="desktop-app">Desktop App</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sel-refund">Refund Window</label>
+              <select id="sel-refund">
+                <option value="0" selected>0 Days (Non-refundable / Free OSS)</option>
+                <option value="7">7 Calendar Days</option>
+                <option value="14">14 Calendar Days</option>
+                <option value="30">30 Calendar Days</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sel-doc-lang">Document Output Language</label>
+              <select id="sel-doc-lang">
+                <option value="en">English Only</option>
+                <option value="zh">中文（简体）</option>
+                <option value="both" selected>Bilingual (EN + 中文)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 data-i18n="secScope">2. Data, Processors &amp; Regions</h2>
+            <div class="field">
+              <label>Data Collected</label>
+              <div class="checks" id="grp-data">
+                <label><input type="checkbox" value="none" checked /> none</label>
+                <label><input type="checkbox" value="local-only" checked /> local-only</label>
+                <label><input type="checkbox" value="email" /> email</label>
+                <label><input type="checkbox" value="analytics" /> analytics</label>
+                <label><input type="checkbox" value="payments" /> payments</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Third-Party Sub-Processors</label>
+              <div class="checks" id="grp-proc">
+                <label><input type="checkbox" value="stripe" /> Stripe</label>
+                <label><input type="checkbox" value="paddle" /> Paddle</label>
+                <label><input type="checkbox" value="vercel" /> Vercel</label>
+                <label><input type="checkbox" value="github-pages" checked /> GitHub Pages</label>
+                <label><input type="checkbox" value="cloudflare" /> Cloudflare</label>
+                <label><input type="checkbox" value="openai" /> OpenAI</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Privacy Jurisdictions</label>
+              <div class="checks" id="grp-reg">
+                <label><input type="checkbox" value="gdpr" checked /> GDPR (EU/UK)</label>
+                <label><input type="checkbox" value="ccpa" checked /> CCPA / CPRA (CA)</label>
+                <label><input type="checkbox" value="pipl" /> China PIPL (个保法)</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>
+              <span data-i18n="secPreview">Live Document Preview</span>
+              <span class="actions toolbar">
+                <button id="btn-copy" type="button">Copy Markdown</button>
+                <button id="btn-dl-md" type="button">Download .md</button>
+                <button id="btn-dl-html" type="button">Download HTML</button>
+                <button id="btn-print" class="primary" type="button">Print / Save PDF</button>
+              </span>
+            </h2>
+
+            <div class="tabs" id="doc-tabs">
+              <button class="tab-btn active" data-doc="PRIVACY_POLICY.md" type="button">PRIVACY_POLICY.md</button>
+              <button class="tab-btn" data-doc="TERMS_OF_SERVICE.md" type="button">TERMS_OF_SERVICE.md</button>
+              <button class="tab-btn" data-doc="REFUND_POLICY.md" type="button">REFUND_POLICY.md</button>
+              <button class="tab-btn" data-doc="SECURITY.md" type="button">SECURITY.md</button>
+              <button class="tab-btn" data-doc="LAUNCH_CHECKLIST.md" type="button">LAUNCH_CHECKLIST.md</button>
+              <button class="tab-btn" data-doc="THIRD_PARTY_NOTICES.md" type="button">THIRD_PARTY_NOTICES.md</button>
+            </div>
+
+            <div id="notices-panel" class="notice-area" style="display:none">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:8px">
+                <span style="font-size:12px;color:var(--muted)">Paste <code>package.json</code>, <code>requirements.txt</code>, <code>Cargo.toml</code>, or <code>go.mod</code> below (parsed 100% locally):</span>
+                <span id="notice-badges" style="display:flex;gap:6px"></span>
+              </div>
+              <textarea id="txt-manifest" aria-label="Manifest content for THIRD_PARTY_NOTICES"></textarea>
+            </div>
+
+            <div id="preview" class="preview-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span>ShipLegal v1.0.0 · MIT License · Zero External CDNs · Zero Runtime Dependencies</span>
+        <span>
+          <a href="https://zoupeng-ai.github.io/contractlens/" target="_blank" rel="noopener">ContractLens</a> ·
+          <a href="https://zoupeng-ai.github.io/invoicecraft/" target="_blank" rel="noopener">InvoiceCraft</a> ·
+          <a href="https://zoupeng-ai.github.io/workproof/" target="_blank" rel="noopener">WorkProof</a>
+        </span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const PROCESSORS = {
+          stripe: { name: 'Stripe, Inc.', pEn: 'Payment processing & tax calculation', pZh: '支付结算与税务计算', dEn: 'Billing email, payment tokens, invoice metadata', dZh: '账单邮箱、支付令牌与发票元数据', url: 'https://stripe.com/privacy' },
+          paddle: { name: 'Paddle.com Market Ltd.', pEn: 'Merchant of Record billing & VAT remittance', pZh: 'Merchant of Record 收单与代缴增值税', dEn: 'Billing email, tax jurisdiction, subscriptions', dZh: '账单邮箱、税务辖区与订阅状态', url: 'https://www.paddle.com/legal/privacy' },
+          vercel: { name: 'Vercel Inc.', pEn: 'Web hosting & edge runtime', pZh: 'Web 托管与边缘运行时', dEn: 'IP address, HTTP headers, edge logs', dZh: 'IP 地址、HTTP 请求头与边缘日志', url: 'https://vercel.com/legal/privacy-policy' },
+          'github-pages': { name: 'GitHub, Inc. (GitHub Pages)', pEn: 'Static website hosting & TLS delivery', pZh: '静态站点托管与 TLS 分发', dEn: 'Visitor IP for DDoS protection (no app uploads)', dZh: '抗 DDoS 访问 IP（零应用上传）', url: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement' },
+          cloudflare: { name: 'Cloudflare, Inc.', pEn: 'DNS, CDN edge caching & WAF protection', pZh: 'DNS、CDN 边缘加速与 WAF 防护', dEn: 'IP address, TLS fingerprint, security headers', dZh: 'IP 地址与安全遥测头', url: 'https://www.cloudflare.com/privacypolicy/' },
+          openai: { name: 'OpenAI, L.L.C.', pEn: 'User-initiated AI inference API', pZh: '用户主动触发的 AI 推理 API', dEn: 'Submitted prompts & outputs (no default training per API policy)', dZh: '提示词与模型输出（默认不用于训练）', url: 'https://openai.com/policies/privacy-policy' }
+        };
+
+        const PRESETS = {
+          'local-tool': { appName: 'TokenLens', author: 'zoupeng-ai', email: 'security@example.com', url: 'https://zoupeng-ai.github.io/tokenlens/', type: 'cli-oss', refund: 0, lang: 'both', data: ['none', 'local-only'], proc: ['github-pages'], reg: ['gdpr', 'ccpa'] },
+          'ai-saas': { appName: 'PromptPilot Cloud', author: 'PromptPilot Labs LLC', email: 'privacy@promptpilot.example.com', url: 'https://promptpilot.example.com', type: 'web-saas', refund: 14, lang: 'en', data: ['email', 'analytics', 'payments'], proc: ['stripe', 'vercel', 'cloudflare', 'openai'], reg: ['gdpr', 'ccpa'] },
+          'chrome-ext': { appName: 'TabVault Pro', author: 'IndieCraft Studio', email: 'support@tabvault.example.com', url: 'https://tabvault.example.com', type: 'chrome-extension', refund: 7, lang: 'en', data: ['local-only', 'payments'], proc: ['paddle'], reg: ['gdpr', 'ccpa'] },
+          'cn-pipl': { appName: '清账宝 LedgerMini', author: '独立开发者工作室', email: 'privacy@ledgermini.example.cn', url: 'https://ledgermini.example.cn', type: 'desktop-app', refund: 7, lang: 'both', data: ['local-only', 'email'], proc: ['cloudflare'], reg: ['pipl', 'gdpr'] }
+        };
+
+        const SAMPLE_MANIFEST = JSON.stringify({
+          name: 'sample-indie-app',
+          dependencies: {
+            express: '^4.21.0',
+            'gpl-chart-lib': '^1.2.0',
+            zod: '^3.23.8'
+          },
+          _licenseHints: {
+            express: 'MIT',
+            'gpl-chart-lib': 'GPL-3.0-only',
+            zod: 'MIT'
+          }
+        }, null, 2);
+
+        const UI_ZH = {
+          disclaimer: '非正式法律意见声明：100% 离线纯浏览器模板生成工具，零外链 CDN、零数据上传。大规模商业化或强监管行业上线前请咨询执业律师。',
+          offlineBadge: '100% 离线 · 零上传',
+          title: 'ShipLegal — 独立开发者上线合规与开源声明工作台',
+          subtitle: '离线一键生成零占位符隐私政策（GDPR / CCPA / 中国个保法 PIPL）、服务条款、退款政策、SECURITY.md、上线自查清单与多语言依赖声明 THIRD_PARTY_NOTICES.md。',
+          secApp: '1. 产品基础信息',
+          secScope: '2. 数据、子处理方与法域',
+          secPreview: '实时文档预览'
+        };
+        const UI_EN = {};
+        document.querySelectorAll('[data-i18n]').forEach((el) => { UI_EN[el.dataset.i18n] = el.textContent.trim(); });
+
+        let uiLang = 'en';
+        let activeDoc = 'PRIVACY_POLICY.md';
+        document.getElementById('txt-manifest').value = SAMPLE_MANIFEST;
+
+        function esc(s) {
+          return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function getCfg() {
+          const checked = (id) => Array.from(document.querySelectorAll('#' + id + ' input:checked')).map((i) => i.value);
+          const data = checked('grp-data');
+          return {
+            appName: document.getElementById('inp-name').value.trim() || 'MyIndieApp',
+            author: document.getElementById('inp-author').value.trim() || 'Independent Developer',
+            email: document.getElementById('inp-email').value.trim() || 'legal@example.com',
+            url: document.getElementById('inp-url').value.trim() || 'https://example.com',
+            type: document.getElementById('sel-type').value,
+            refund: Number(document.getElementById('sel-refund').value),
+            lang: document.getElementById('sel-doc-lang').value,
+            data: data.length ? data : ['local-only'],
+            proc: checked('grp-proc'),
+            reg: checked('grp-reg'),
+            date: new Date().toISOString().slice(0, 10)
+          };
+        }
+
+        function parseManifestText(raw) {
+          const text = String(raw || '').trim();
+          const deps = [];
+          const COPYLEFT_RE = /\b(A?GPL|LGPL|SSPL|EUPL|MPL-2\.0)\b/i;
+          const classify = (lic) => {
+            const l = String(lic || '').trim();
+            if (!l || /^unknown$/i.test(l)) return { license: 'UNKNOWN', risk: 'MISSING_LICENSE' };
+            if (COPYLEFT_RE.test(l)) return { license: l, risk: 'COPYLEFT' };
+            return { license: l, risk: 'PERMISSIVE' };
+          };
+          if (text.startsWith('{')) {
+            try {
+              const obj = JSON.parse(text);
+              const hints = obj._licenseHints || {};
+              for (const [n, v] of Object.entries(obj.dependencies || {})) {
+                const cls = classify(hints[n] || '');
+                deps.push({ eco: 'npm', name: n, ver: String(v), license: cls.license, risk: cls.risk });
+              }
+            } catch {}
+          } else if (/\[dependencies\]/i.test(text)) {
+            let inD = false;
+            for (const line of text.split('\n')) {
+              const t = line.split('#')[0].trim();
+              if (t.startsWith('[')) { inD = /^\[dependencies\]$/i.test(t); continue; }
+              if (!inD) continue;
+              const m = t.match(/^([A-Za-z0-9_-]+)\s*=\s*(.+)$/);
+              if (m) {
+                const vm = m[2].match(/["']([^"']+)["']/);
+                const cls = classify('');
+                deps.push({ eco: 'cargo', name: m[1], ver: vm ? vm[1] : '*', license: cls.license, risk: cls.risk });
+              }
+            }
+          } else if (/^module\s+/m.test(text) || /^require\s*[\(\S]/m.test(text)) {
+            let inB = false;
+            for (const line of text.split('\n')) {
+              const t = line.split('//')[0].trim();
+              if (/^require\s*\($/.test(t)) { inB = true; continue; }
+              if (inB && t === ')') { inB = false; continue; }
+              const m = t.match(/^require\s+(\S+)\s+(\S+)/) || (inB ? t.match(/^(\S+)\s+(\S+)/) : null);
+              if (m) {
+                const cls = classify('');
+                deps.push({ eco: 'go', name: m[1], ver: m[2], license: cls.license, risk: cls.risk });
+              }
+            }
+          } else {
+            for (const line of text.split('\n')) {
+              const t = line.split('#')[0].trim();
+              if (!t || t.startsWith('-')) continue;
+              const m = t.match(/^([A-Za-z0-9_.-]+(?:\[[^\]]+\])?)\s*([=<>!~].+)?$/);
+              if (m) {
+                const cls = classify('');
+                deps.push({ eco: 'python', name: m[1], ver: (m[2] || '*').trim(), license: cls.license, risk: cls.risk });
+              }
+            }
+          }
+          const copyleft = deps.filter((d) => d.risk === 'COPYLEFT');
+          const unknown = deps.filter((d) => d.risk === 'MISSING_LICENSE');
+          const lines = [
+            '# THIRD_PARTY_NOTICES.md',
+            '',
+            '> Generated offline by **ShipLegal**. Audit Copyleft (`GPL`/`AGPL`/`LGPL`/`MPL-2.0`) and `UNKNOWN` licenses before commercial closed-source release.',
+            '',
+            '- **Dependencies Detected:** ' + deps.length,
+            '- **Copyleft Warnings:** ' + copyleft.length,
+            '- **Unknown License Warnings:** ' + unknown.length
+          ];
+          if (copyleft.length) {
+            lines.push('', '## Copyleft License Alerts', ...copyleft.map((d) => '- **[COPYLEFT]** `' + d.name + '@' + d.ver + '` — **' + d.license + '**'));
+          }
+          if (deps.length) {
+            lines.push('', '## Dependency Table', '| Ecosystem | Package | Version | License | Flag |', '| :--- | :--- | :--- | :--- | :--- |', ...deps.map((d) => '| ' + d.eco + ' | `' + d.name + '` | `' + d.ver + '` | ' + d.license + ' | ' + d.risk + ' |'));
+          }
+          return { markdown: lines.join('\n') + '\n', total: deps.length, copyleft: copyleft.length, unknown: unknown.length };
+        }
+
+        function buildDocs(c) {
+          const isLocal = c.data.every((d) => d === 'none' || d === 'local-only');
+          const discEn = '> **Template Notice (Not Legal Advice):** Generated offline by **ShipLegal** for operational launch readiness. Review with qualified counsel for high-risk commercial deployments.';
+          const discZh = '> **模板声明（非正式法律意见）：** 本文档由 **ShipLegal** 100% 离线生成，仅作上线合规参考模板，不构成正式法律意见。';
+          const combo = (en, zh) => c.lang === 'en' ? en : c.lang === 'zh' ? zh : en + '\n---\n\n' + zh;
+
+          const procTblEn = c.proc.length
+            ? ['| Sub-Processor | Purpose | Data | Policy |', '| :--- | :--- | :--- | :--- |', ...c.proc.map((id) => '| ' + PROCESSORS[id].name + ' | ' + PROCESSORS[id].pEn + ' | ' + PROCESSORS[id].dEn + ' | [Link](' + PROCESSORS[id].url + ') |')].join('\n')
+            : 'No third-party sub-processors receive user application data.';
+          const procTblZh = c.proc.length
+            ? ['| 子处理方 | 处理目的 | 涉及数据 | 政策 |', '| :--- | :--- | :--- | :--- |', ...c.proc.map((id) => '| ' + PROCESSORS[id].name + ' | ' + PROCESSORS[id].pZh + ' | ' + PROCESSORS[id].dZh + ' | [查看](' + PROCESSORS[id].url + ') |')].join('\n')
+            : '不向任何第三方子处理方传输用户应用数据。';
+
+          const privEn = [
+            '# Privacy Policy — ' + c.appName, '', discEn, '',
+            '- **Effective Date:** ' + c.date, '- **Controller:** ' + c.author, '- **App Type:** `' + c.type + '`', '- **Website:** ' + c.url, '- **Privacy Contact:** ' + c.email, '',
+            '## 1. Data Collected',
+            ...c.data.map((d) => '- `' + d + '`'),
+            isLocal ? 'All working data remains strictly local on your device (zero server upload).' : 'We collect only the minimum data needed to deliver the service and never sell personal data.',
+            '', '## 2. Third-Party Sub-Processors', procTblEn,
+            ...(c.reg.includes('gdpr') ? ['', '## GDPR Rights (EU/UK Art. 13-22)', '- Rights of access, rectification, erasure (Art. 17), portability, and objection. Email **' + c.email + '** (response within 30 calendar days).'] : []),
+            ...(c.reg.includes('ccpa') ? ['', '## CCPA / CPRA Rights (California)', '- ' + c.author + ' does **not** sell or share personal information. Email **' + c.email + '** for access/deletion without discrimination.'] : []),
+            ...(c.reg.includes('pipl') ? ['', '## China PIPL Notice (个人信息保护法)', '- Minimal necessary processing (Art. 6/17); separate consent prior to sensitive/cross-border processing (Art. 39); exercise Art. 44-49 rights via **' + c.email + '** (15 working days).'] : [])
+          ].join('\n') + '\n';
+
+          const privZh = [
+            '# 隐私政策 — ' + c.appName, '', discZh, '',
+            '- **生效日期：** ' + c.date, '- **运营方：** ' + c.author, '- **产品形态：** `' + c.type + '`', '- **官网：** ' + c.url, '- **联系邮箱：** ' + c.email, '',
+            '## 一、收集数据与本地处理',
+            ...c.data.map((d) => '- `' + d + '`'),
+            isLocal ? '核心数据严格保存在本地设备，零服务端上传。' : '我们仅遵循最小必要原则收集提供服务所需的数据，绝不出售个人信息。',
+            '', '## 二、第三方子处理方', procTblZh,
+            ...(c.reg.includes('pipl') ? ['', '## 中国《个人信息保护法》（PIPL）专项说明', '- 遵循第 17 条、第 39 条最小必要与单独同意原则；您可通过 **' + c.email + '** 行使第 44-49 条查阅、复制、更正、删除与撤回同意权（15 个工作日内响应）。'] : []),
+            ...(c.reg.includes('gdpr') ? ['', '## 欧盟 GDPR 权利说明', '- 享有访问、更正、删除（Art. 17）及可携权，联系 **' + c.email + '**（30 个自然日内回复）。'] : []),
+            ...(c.reg.includes('ccpa') ? ['', '## 加州 CCPA / CPRA 说明', '- 绝不出售或共享个人信息，联系 **' + c.email + '** 行使知情与删除权。'] : [])
+          ].join('\n') + '\n';
+
+          const termsEn = [
+            '# Terms of Service — ' + c.appName, '', discEn, '',
+            '- **Effective Date:** ' + c.date, '- **Provider:** ' + c.author, '- **Product Type:** `' + c.type + '`', '',
+            '## 1. License & Acceptable Use',
+            'By using **' + c.appName + '**, you retain full ownership of your files and agree not to misuse the service for unlawful activity, abuse, or IP infringement.',
+            '', '## 2. Warranty Disclaimer & Liability Cap',
+            'Provided **"AS IS"** without warranty. Aggregate liability is capped at fees paid during the preceding 12 months. Contact: **' + c.email + '**.'
+          ].join('\n') + '\n';
+
+          const termsZh = [
+            '# 服务条款 — ' + c.appName, '', discZh, '',
+            '- **生效日期：** ' + c.date, '- **提供方：** ' + c.author, '',
+            '## 一、使用授权与规范',
+            '您保留对自己创作与处理数据的完整所有权，不得将 **' + c.appName + '** 用于违法或侵权用途。',
+            '', '## 二、免责声明与责任限制',
+            '本软件按“现状”提供，付费用户累计赔偿上限不超过过去 12 个月实付费用。联系：**' + c.email + '**。'
+          ].join('\n') + '\n';
+
+          const refEn = [
+            '# Refund Policy — ' + c.appName, '', discEn, '',
+            '- **Refund Window:** ' + (c.refund === 0 ? 'Non-refundable (free/open-source preview provided; statutory/duplicate-charge exceptions apply)' : c.refund + ' Calendar Days'),
+            '- **Support:** ' + c.email, '',
+            c.refund === 0
+              ? 'Digital purchases are final once delivered except where required by law or duplicate billing.'
+              : 'Request a full refund within **' + c.refund + ' calendar days** of initial purchase by emailing **' + c.email + '** with your order ID.'
+          ].join('\n') + '\n';
+
+          const refZh = [
+            '# 退款政策 — ' + c.appName, '', discZh, '',
+            '- **退款窗口：** ' + (c.refund === 0 ? '原则上不退（法定与重复扣款除外）' : c.refund + ' 个自然日'),
+            '- **客服邮箱：** ' + c.email, '',
+            c.refund === 0 ? '数字商品交付后原则上不支持无理由退款（法定权益及重复扣款除外）。' : '首次购买后 **' + c.refund + ' 个自然日内** 可发订单号至 **' + c.email + '** 申请全额退款。'
+          ].join('\n') + '\n';
+
+          const secEn = [
+            '# Security Policy — ' + c.appName, '', discEn, '',
+            '- **Security Email:** ' + c.email,
+            '- **SLA:** 48h initial acknowledgment · 5 business days triage · 7d Critical / 14d High patch target.',
+            '- **Safe Harbor:** Good-faith research against local builds/test accounts will not face legal action.'
+          ].join('\n') + '\n';
+
+          const secZh = [
+            '# 安全与漏洞披露政策 — ' + c.appName, '', discZh, '',
+            '- **安全邮箱：** ' + c.email,
+            '- **响应 SLA：** 48 小时内确认 · 5 个工作日定级 · 严重 7 天 / 高危 14 天修复。',
+            '- **安全港：** 仅限本地或本人测试账号的善意安全研究不追究法律责任。'
+          ].join('\n') + '\n';
+
+          const chkEn = [
+            '# Launch Compliance Checklist — ' + c.appName, '', discEn, '',
+            '- [ ] Link `PRIVACY_POLICY.md`, `TERMS_OF_SERVICE.md`, `REFUND_POLICY.md`, and `SECURITY.md` from ' + c.url,
+            '- [ ] Verify root `LICENSE` is visible in GitHub About panel',
+            '- [ ] Generate `THIRD_PARTY_NOTICES.md` and resolve any Copyleft / `UNKNOWN` license alerts',
+            '- [ ] Verify support mailbox **' + c.email + '** receives requests cleanly',
+            ...(c.proc.includes('stripe') || c.proc.includes('paddle') ? ['- [ ] Verify Stripe/Paddle checkout displays refund window and support contact'] : []),
+            ...(c.reg.includes('gdpr') ? ['- [ ] Confirm GDPR 30-day export/erasure procedure'] : []),
+            ...(c.reg.includes('pipl') ? ['- [ ] Confirm PIPL first-launch notice & 15-working-day response procedure'] : [])
+          ].join('\n') + '\n';
+
+          const chkZh = [
+            '# 上线前合规检查清单 — ' + c.appName, '', discZh, '',
+            '- [ ] 在官网 ' + c.url + ' 页脚挂载隐私政策、服务条款、退款与安全披露文档',
+            '- [ ] 核查开源仓库根目录 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`（无未处理 GPL/未知协议）',
+            '- [ ] 确认邮箱 **' + c.email + '** 收发正常'
+          ].join('\n') + '\n';
+
+          const notices = parseManifestText(document.getElementById('txt-manifest').value);
+          return {
+            docs: {
+              'PRIVACY_POLICY.md': combo(privEn, privZh),
+              'TERMS_OF_SERVICE.md': combo(termsEn, termsZh),
+              'REFUND_POLICY.md': combo(refEn, refZh),
+              'SECURITY.md': combo(secEn, secZh),
+              'LAUNCH_CHECKLIST.md': combo(chkEn, chkZh),
+              'THIRD_PARTY_NOTICES.md': notices.markdown
+            },
+            notices
+          };
+        }
+
+        function mdToHtml(md) {
+          const lines = md.split('\n');
+          const out = [];
+          let inUl = false, inTbl = false;
+          const flushUl = () => { if (inUl) { out.push('</ul>'); inUl = false; } };
+          const flushTbl = () => { if (inTbl) { out.push('</tbody></table>'); inTbl = false; } };
+          const inl = (s) => esc(s)
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+            .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+          for (const line of lines) {
+            if (line.startsWith('|') && line.endsWith('|')) {
+              flushUl();
+              const cells = line.slice(1, -1).split('|').map((c) => c.trim());
+              if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+              if (!inTbl) { inTbl = true; out.push('<table><thead><tr>' + cells.map((c) => '<th>' + inl(c) + '</th>').join('') + '</tr></thead><tbody>'); }
+              else out.push('<tr>' + cells.map((c) => '<td>' + inl(c) + '</td>').join('') + '</tr>');
+              continue;
+            }
+            flushTbl();
+            if (/^---+$/.test(line.trim())) { flushUl(); out.push('<hr />'); }
+            else if (line.startsWith('# ')) { flushUl(); out.push('<h1>' + inl(line.slice(2)) + '</h1>'); }
+            else if (line.startsWith('## ')) { flushUl(); out.push('<h2>' + inl(line.slice(3)) + '</h2>'); }
+            else if (line.startsWith('> ')) { flushUl(); out.push('<blockquote>' + inl(line.slice(2)) + '</blockquote>'); }
+            else if (line.startsWith('- ')) { if (!inUl) { out.push('<ul>'); inUl = true; } out.push('<li>' + inl(line.slice(2)) + '</li>'); }
+            else if (line.trim()) { flushUl(); out.push('<p>' + inl(line) + '</p>'); }
+            else flushUl();
+          }
+          flushUl(); flushTbl();
+          return out.join('\n');
+        }
+
+        let currentMd = '';
+        function render() {
+          const { docs, notices } = buildDocs(getCfg());
+          currentMd = docs[activeDoc] || '';
+          document.getElementById('notices-panel').style.display = activeDoc === 'THIRD_PARTY_NOTICES.md' ? 'block' : 'none';
+          document.getElementById('notice-badges').innerHTML =
+            '<span class="badge b-ok">' + notices.total + ' deps</span>' +
+            (notices.copyleft ? '<span class="badge b-bad">' + notices.copyleft + ' Copyleft</span>' : '') +
+            (notices.unknown ? '<span class="badge b-warn">' + notices.unknown + ' Unknown</span>' : '');
+          document.getElementById('preview').innerHTML = mdToHtml(currentMd);
+        }
+
+        document.getElementById('presets').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-preset]');
+          if (!b) return;
+          document.querySelectorAll('#presets button').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          const p = PRESETS[b.dataset.preset];
+          document.getElementById('inp-name').value = p.appName;
+          document.getElementById('inp-author').value = p.author;
+          document.getElementById('inp-email').value = p.email;
+          document.getElementById('inp-url').value = p.url;
+          document.getElementById('sel-type').value = p.type;
+          document.getElementById('sel-refund').value = String(p.refund);
+          document.getElementById('sel-doc-lang').value = p.lang;
+          document.querySelectorAll('#grp-data input').forEach((i) => { i.checked = p.data.includes(i.value); });
+          document.querySelectorAll('#grp-proc input').forEach((i) => { i.checked = p.proc.includes(i.value); });
+          document.querySelectorAll('#grp-reg input').forEach((i) => { i.checked = p.reg.includes(i.value); });
+          render();
+        });
+
+        document.getElementById('doc-tabs').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-doc]');
+          if (!b) return;
+          activeDoc = b.dataset.doc;
+          document.querySelectorAll('.tab-btn').forEach((x) => x.classList.toggle('active', x === b));
+          render();
+        });
+
+        document.querySelectorAll('input, select, textarea').forEach((el) => {
+          el.addEventListener('input', render);
+          el.addEventListener('change', render);
+        });
+
+        document.getElementById('btn-copy').addEventListener('click', async () => {
+          await navigator.clipboard.writeText(currentMd);
+          const btn = document.getElementById('btn-copy');
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy Markdown'; }, 1200);
+        });
+
+        document.getElementById('btn-dl-md').addEventListener('click', () => {
+          const blob = new Blob([currentMd], { type: 'text/markdown;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = activeDoc;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+
+        document.getElementById('btn-dl-html').addEventListener('click', () => {
+          const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' + esc(activeDoc) + '</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:32px auto;padding:0 20px;line-height:1.65;color:#0f172a}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cbd5e1;padding:6px 8px}blockquote{border-left:4px solid #2563eb;padding:8px 12px;background:#f8fafc}</style></head><body>' + mdToHtml(currentMd) + '</body></html>';
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = activeDoc.replace(/\.md$/, '.html');
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+
+        document.getElementById('btn-print').addEventListener('click', () => window.print());
+        document.getElementById('btn-theme').addEventListener('click', () => document.body.classList.toggle('light'));
+        document.getElementById('btn-ui-lang').addEventListener('click', () => {
+          uiLang = uiLang === 'en' ? 'zh' : 'en';
+          const dict = uiLang === 'zh' ? UI_ZH : UI_EN;
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+          });
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
