@@ -159,10 +159,22 @@
         .card { border: none; padding: 0; }
         .preview-box { border: none; max-height: none; overflow: visible; background: #fff; color: #000; }
       }
+      .suite-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;margin-bottom:14px;border-radius:10px;border:1px solid var(--border);background:var(--panel);font-size:12px}
+      .suite-nav .suite-lbl{font-weight:700;color:var(--muted);margin-right:4px}
+      .suite-nav a{color:var(--accent);text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid transparent;font-weight:600}
+      .suite-nav a:hover{border-color:var(--accent)}
+      .suite-nav a[aria-current="page"]{background:var(--accent);color:#0b1020}
     </style>
   </head>
   <body>
     <div class="wrap">
+      <nav class="suite-nav" aria-label="Privacy &amp; Compliance Trio">
+        <span class="suite-lbl">Privacy &amp; Compliance Trio:</span>
+        <a href="https://zoupeng-ai.github.io/piishield/">PIIShield</a>
+        <a href="https://zoupeng-ai.github.io/sbomguard/">SBOMGuard</a>
+        <a href="https://zoupeng-ai.github.io/shiplegal/" aria-current="page">ShipLegal</a>
+        <a href="https://zoupeng-ai.github.io/">All Tools Hub &rarr;</a>
+      </nav>
       <div class="disclaimer">
         <span data-i18n="disclaimer">
           <strong>Not Legal Advice (Template Tool):</strong> 100% offline, zero-upload generator running strictly in your browser with zero external CDNs. Review with qualified counsel before regulated or high-stakes commercial launches.
